@@ -1,0 +1,11 @@
+M00-doi-chung-khong-doi | pass 19, fail 0 | 
+M01-chi-so-gio-bat-dau | pass 16, fail 3 | C1;C2;C3
+M02-chi-bat-khi-gio-bat-dau-moi-nam-trong-lich-cu | pass 18, fail 1 | C2
+M03-tinh-ca-lich-da-huy | pass 18, fail 1 | C5
+M04-khong-xet-nguoi-dat | pass 18, fail 1 | C6
+M05-khong-xet-ngay | pass 3, fail 16 | đặt được một lịch hợp lệ;đặt chồng giờ cùng phòng bị từ chối;hai lịch liền kề đều được nhận;chuỗi lặp trùng một tuần thì báo ngày trùng, chưa lưu gì;đặt lặp 3 tuần tạo đúng 3 buổi cách nhau 7 ngày;hủy lịch chỉ đổi trạng thái, không xóa dòng;C1;C2;C3;C4;C5;C6;C7;C8, C9;C10;vướng cả phòng lẫn người thì báo lỗi phòng trước
+M06-lien-ke-phia-sau-bi-tu-choi | pass 17, fail 2 | hai lịch liền kề đều được nhận;C4
+M07-lien-ke-phia-truoc-bi-tu-choi | pass 18, fail 1 | C4
+M08-dat-lap-bo-qua-quy-tac-nguoi | pass 17, fail 2 | C8, C9;C10
+M09-vuong-ca-hai-thi-bao-loi-nguoi-truoc | pass 18, fail 1 | vướng cả phòng lẫn người thì báo lỗi phòng trước
+M10-moi-tuan-trung-phong-van-bao-do-nguoi | pass 18, fail 1 | đặt lặp mà mọi tuần chỉ vướng do phòng thì giữ câu báo cũ, không đổ cho người đặt

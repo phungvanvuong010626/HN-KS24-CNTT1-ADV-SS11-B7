@@ -94,3 +94,18 @@ test('C10: đặt lặp mà tuần nào người đặt cũng bận thì từ ch
   assert.match(response.body.error, /bạn đã có lịch/i);
   assert.equal((await app.listBookings()).filter((item) => item.title === 'Chuỗi C10').length, 0);
 });
+
+test('C11: vướng cả phòng lẫn người thì báo lỗi phòng trước', async () => {
+  await holdSen('2099-11-02');
+  const response = await app.book({roomId: SEN, date: '2099-11-02', startTime: '09:30', endTime: '10:30'});
+  assert.equal(response.status, 409);
+  assert.equal(response.body.reason, 'room');
+  assert.equal(response.body.error, 'Phòng đã có người đặt trong giờ này');
+});
+
+test('C12: đặt lặp mà mọi tuần chỉ vướng do phòng thì giữ câu báo cũ, không đổ cho người đặt', async () => {
+  assert.equal((await app.book({roomId: SEN, owner: 'Hà', date: '2099-11-09', repeatWeekly: true, weeks: 2})).status, 201);
+  const response = await app.book({roomId: SEN, date: '2099-11-09', repeatWeekly: true, weeks: 2});
+  assert.equal(response.status, 409);
+  assert.equal(response.body.error, 'Tất cả các tuần được chọn đều đã có lịch đặt');
+});

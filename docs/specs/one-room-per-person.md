@@ -26,6 +26,10 @@ Nền chung: Nam đã có lịch `Đã đặt` ở Phòng Sen, 09:00–10:00.
 | C8 | Từ chối | Nam đặt lặp 3 tuần ở Phòng Trúc, tuần 2 Nam bận ở Phòng Sen | 409 `partialConflict`, `conflictDates` có đúng tuần 2, `conflicts` ghi lý do; chưa lưu buổi nào |
 | C9 | Đúng | Như C8 rồi chọn "Đặt các tuần còn trống" | 201, chỉ tạo tuần 1 và 3 |
 | C10 | Từ chối | Đặt lặp mà mọi tuần Nam đều bận ở phòng khác | 409, câu báo nói rõ do người đặt đã có lịch, không lưu gì, kể cả khi gửi `skipConflicts` |
+| C11 | Từ chối | Nam đặt chồng giờ đúng Phòng Sen (vướng cả phòng lẫn người) | 409, báo lỗi phòng (`reason: "room"`) |
+| C12 | Từ chối | Đặt lặp mà mọi tuần chỉ vướng do phòng đã có người khác đặt | 409, giữ câu cũ "Tất cả các tuần được chọn đều đã có lịch đặt" |
+
+C11 và C12 được thêm sau bước làm yếu quy tắc, vì khi đó chưa có test nào canh quyết định 2 và 3 ở dưới.
 
 ## 4. Quyết định đã chọn
 
